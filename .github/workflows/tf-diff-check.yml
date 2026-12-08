@@ -15,41 +15,37 @@ on:
 jobs:
   tf-checks-multi-node-non-vpc-example:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
-    uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/multi_node_non_vpc/'
+      terraform_directory: './examples/multi_node_non_vpc/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets:
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
+    secrets: inherit
   tf-checks-multi-node-vpc-example:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
-    uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/multi_node_vpc/'
+      terraform_directory: './examples/multi_node_vpc/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets:
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
+    secrets: inherit
   tf-checks-single-node-non-vpc-example:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
-    uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/single_node_non_vpc/'
+      terraform_directory: './examples/single_node_non_vpc/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets:
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
+    secrets: inherit
   tf-checks-single-node-vpc-example:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
-    uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/single_node_vpc/'
+      terraform_directory: './examples/single_node_vpc/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets:
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}        
+    secrets: inherit
